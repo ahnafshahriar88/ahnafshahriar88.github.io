@@ -46,14 +46,22 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
 if (!reducedMotion && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.utils.toArray('.reveal').forEach((el) => {
-    gsap.fromTo(el,
-      { y: 34, opacity: 0 },
+  gsap.utils.toArray('.reveal').forEach((el, i) => {
+    const mode = i % 4;
+    const from = mode === 0 ? { x: -56, opacity: 0 }
+      : mode === 1 ? { x: 56, opacity: 0 }
+      : mode === 2 ? { y: 52, opacity: 0, scale: 0.97 }
+      : { y: -34, opacity: 0 };
+    gsap.fromTo(el, from,
       {
-        y: 0, opacity: 1, duration: 0.95, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 95%', once: true }
+        x: 0, y: 0, scale: 1, opacity: 1, duration: 1.05, ease: 'back.out(1.35)',
+        scrollTrigger: { trigger: el, start: 'top 94%', once: true }
       });
   });
+  // Header name entrance
+  gsap.fromTo('.wordmark-text strong',
+    { x: -26, opacity: 0, letterSpacing: '0.32em' },
+    { x: 0, opacity: 1, letterSpacing: '0.14em', duration: 1.15, ease: 'back.out(1.6)', delay: 0.15 });
 }
 
 /* ---------- Work index preview ---------- */

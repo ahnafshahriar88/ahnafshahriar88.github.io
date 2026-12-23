@@ -674,3 +674,9 @@ html[data-theme="light"] .site-header{background:linear-gradient(135deg,rgba(255
 .site-nav a:hover{background:rgba(255,255,255,.12)}
 html[data-theme="light"] .site-nav a:hover{background:rgba(20,20,18,.07)}
 .header-cta{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Header name effect + playful scroll motion */
+.wordmark-text strong{background:linear-gradient(100deg,var(--text) 30%,#C18A5B 50%,var(--text) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 5.5s ease-in-out infinite}
+@keyframes nameShine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.wordmark:hover .wordmark-photo{transform:scale(1.06) rotate(-1.5deg)}
+.wordmark-photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion: reduce){.wordmark-text strong{animation:none}}
