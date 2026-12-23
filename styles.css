@@ -417,3 +417,10 @@ a.work-link:hover { background: var(--clay-solid); border-color: var(--clay-soli
 .sample figcaption .mono{color:var(--clay);margin-right:8px}
 @media (max-width:860px){.samples-grid{grid-template-columns:1fr 1fr}.sample--wide{grid-column:1/-1}.sample:nth-child(2),.sample:nth-child(3){margin-top:0}}
 @media (max-width:520px){.samples-grid{grid-template-columns:1fr}}
+
+/* Photo logo + small portraits */
+.wordmark-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line-strong);display:block}
+.contact-head{display:flex;align-items:center;gap:clamp(18px,3vw,34px);flex-wrap:wrap}
+.contact-photo{width:clamp(76px,10vw,118px);height:clamp(76px,10vw,118px);border-radius:50%;object-fit:cover;border:1px solid var(--line-strong)}
+.achievement-list li span small{display:block;color:var(--muted);font-size:.88rem;margin-top:3px}
+.achievement-list strong{font-weight:600}
