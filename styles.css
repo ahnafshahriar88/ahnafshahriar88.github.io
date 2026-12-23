@@ -664,3 +664,4 @@ body{background:var(--bg)}
 .sample figcaption a{color:#C18A5B;text-decoration:none;border-bottom:1px solid rgba(193,138,91,.45)}
 .sample figcaption a:hover{border-bottom-color:#C18A5B}
 .sample > a{display:block;cursor:pointer}
+.last-updated{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.75}
