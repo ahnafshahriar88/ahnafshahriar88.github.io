@@ -460,3 +460,33 @@ html[data-theme="light"] .hero-line--offset{color:var(--text);-webkit-text-strok
   .wordmark-photo{width:36px;height:36px}
   .site-nav{display:none}
 }
+.samples-grid--two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.samples-grid--two{grid-template-columns:1fr}}
+
+/* ---------- Walk the Four Rooms: fixed 3D corridor ---------- */
+.scene-stage{
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none; overflow:hidden;
+  opacity:1; will-change:opacity;
+}
+.scene-stage canvas{width:100%;height:100%;display:block}
+.scene-stage .hero-arch-fallback{right:8%;top:14%}
+.scene-stage.scene-ready .hero-arch-fallback{opacity:0}
+main, .site-footer{position:relative; z-index:2}
+.hero{overflow:visible}
+/* Solid panels where text sits over the moving corridor */
+.floor-plan{background:color-mix(in srgb, var(--surface) 94%, transparent)}
+.room{background:color-mix(in srgb, var(--surface) 88%, transparent)}
+.room:hover{background:var(--surface)}
+.ai-note,.work-preview-inner{background:color-mix(in srgb, var(--surface) 94%, transparent)}
+.about-copy,.section-head,.timeline,.skills-grid,.achievement-list,.goals,.contact-copy{
+  text-shadow:0 1px 14px color-mix(in srgb, var(--bg) 72%, transparent);
+}
+@media (max-width:760px){
+  .scene-stage .hero-arch-fallback{right:4%;top:10%}
+}
+.proof-strip{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;max-width:560px}
+.proof-strip figure{margin:0}
+.proof-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
+.proof-strip figcaption{margin-top:8px;color:var(--muted);font-size:.88rem}
+.proof-strip figcaption .mono{color:var(--clay);margin-right:6px}

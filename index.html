@@ -48,13 +48,15 @@
   </button>
 </header>
 
+<!-- Fixed 3D corridor behind all content; scroll walks the four rooms. -->
+<div class="scene-stage" aria-hidden="true">
+  <div class="hero-arch-fallback"></div>
+  <canvas id="scene"></canvas>
+</div>
+
 <main id="main">
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-label="Introduction">
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-arch-fallback"></div>
-      <canvas id="scene"></canvas>
-    </div>
 
     <p class="hero-kicker mono reveal">Dhaka, Bangladesh <span aria-hidden="true">·</span> <span lang="bn">ঢাকা</span> <span aria-hidden="true">·</span> Portfolio 2026</p>
 
@@ -75,7 +77,7 @@
       <a href="#rooms"><span class="mono">04</span> The Shop</a>
     </nav>
 
-    <p class="scroll-cue mono" aria-hidden="true">Scroll — the corridor opens ↓</p>
+    <p class="scroll-cue mono" aria-hidden="true">Scroll — walk the four rooms ↓</p>
   </section>
 
   <!-- ============ ABOUT ============ -->
@@ -215,6 +217,17 @@
           <p class="mono work-meta">Desktop app<br>Built</p>
           <span class="work-link work-link--static mono">Built</span>
         </article>
+
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="Electronics bench" data-preview-note="RFID door lock, battery backup automation, and an AI concept boat for river waste collection.">
+          <p class="mono work-no">W.06</p>
+          <div class="work-main">
+            <h3>Electronics bench</h3>
+            <p>Arduino builds from the science years — an RFID door lock, battery backup automation, and an intelligent concept boat for river waste collection with renewable energy.</p>
+          </div>
+          <p class="mono work-meta">Arduino<br>Hardware</p>
+          <span class="work-link work-link--static mono">Built</span>
+        </article>
       </div>
 
       <aside class="work-preview" aria-hidden="true">
@@ -232,20 +245,16 @@
     <div class="section-head reveal">
       <p class="mono section-no">03B / Design samples</p>
       <h2 id="samples-heading">From the<br><em>studio wall.</em></h2>
-      <p class="section-intro reveal">Three of my best pieces so far — club posters and a reel cover, made for real college use.</p>
+      <p class="section-intro reveal">Two identity pieces — a brand I built and a class mark, both in real use.</p>
     </div>
-    <div class="samples-grid">
-      <figure class="sample sample--wide reveal">
-        <img src="design-victory-day.webp" alt="Victory Day poster design for the Ethics and Self Empowerment Club" loading="lazy" width="900" height="900">
-        <figcaption><span class="mono">S.01</span> Victory Day — Ethics and Self Empowerment Club poster</figcaption>
+    <div class="samples-grid samples-grid--two">
+      <figure class="sample reveal">
+        <img src="design-goods4u-logo.webp" alt="Goods 4U logo — gold bag mark on deep plum" loading="lazy" width="900" height="900">
+        <figcaption><span class="mono">S.01</span> Goods 4U — brand identity, deep plum and gold</figcaption>
       </figure>
       <figure class="sample reveal">
-        <img src="design-new-year.webp" alt="Happy New Year 2027 poster design in deep green and gold for the Ethics and Self Empowerment Club" loading="lazy" width="900" height="900">
-        <figcaption><span class="mono">S.02</span> Happy New Year 2027 — editorial club poster, deep green and gold</figcaption>
-      </figure>
-      <figure class="sample sample--tall reveal">
-        <img src="design-science-to-arts.webp" alt="Science to Arts reel cover design by Ahnaf Shahriar" loading="lazy" width="506" height="900">
-        <figcaption><span class="mono">S.03</span> Science → Arts — reel cover, my own story in one frame</figcaption>
+        <img src="design-ndc28g-logo.webp" alt="NDC G-28 class logo in bold black and white" loading="lazy" width="900" height="900">
+        <figcaption><span class="mono">S.02</span> NDC-28G — class identity mark</figcaption>
       </figure>
     </div>
   </section>
@@ -269,14 +278,14 @@
         <p class="mono timeline-when">2026</p>
         <div>
           <h3>Mock Test Hall Support Volunteer</h3>
-          <p>1st National Academic Career Summit 2026 — supporting the mock test hall, alongside design work for the summit.</p>
+          <p>1st National Academic Career Summit 2026 — supporting the mock test hall, and designing the summit certificate and event branding — posters, banners and invitations. The certificate reached 1,500+ students.</p>
         </div>
       </li>
       <li class="reveal">
         <p class="mono timeline-when">2026 — present</p>
         <div>
           <h3>Member, Ethics and Self Empowerment Club</h3>
-          <p>Design work for club events and publications, including the Victory Day wall magazine.</p>
+          <p>Design work for club events and publications, including a Victory Day wall magazine designed solo and praised by the club moderator.</p>
         </div>
       </li>
       <li class="reveal">
@@ -287,7 +296,28 @@
         </div>
       </li>
       <li class="reveal">
-        <p class="mono timeline-when">Mid-2026 — present</p>
+        <p class="mono timeline-when">2026 — present</p>
+        <div>
+          <h3>Class Captain, Group G</h3>
+          <p>Representing my class and keeping things organised between students and teachers.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">Oct 2026</p>
+        <div>
+          <h3>Foreign Services Academy visit</h3>
+          <p>A day of diplomacy, learning and inspiration in Dhaka — part of why public service is the long-term direction.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">School</p>
+        <div>
+          <h3>Volunteer, Vivekananda Football Championship</h3>
+          <p>Helping run a school sports event — fixtures, teams and match-day order.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">May 2026 — present</p>
         <div>
           <h3>Founder, Goods 4U</h3>
           <p>Online clothing store — storefront, product presentation, customer communication and delivery, run from Dhaka.</p>
@@ -311,6 +341,7 @@
           <li>Posters, certificates, banners</li>
           <li>Editorial layout &amp; typography</li>
           <li>Print-ready preparation</li>
+          <li>Adobe Photoshop &amp; media editing</li>
         </ul>
       </div>
       <div class="skill-group reveal">
@@ -320,6 +351,7 @@
           <li>Website building &amp; management (Odoo)</li>
           <li>GitHub &amp; GitHub Pages</li>
           <li>Arduino &amp; electronics — RFID, sensors, servo</li>
+          <li>Linux use &amp; troubleshooting</li>
         </ul>
       </div>
       <div class="skill-group reveal">
@@ -328,6 +360,7 @@
           <li>AI agents for study, design, research, shop support</li>
           <li>Workflow automation</li>
           <li>Local LLMs — Ollama experimentation</li>
+          <li>Prompt engineering</li>
         </ul>
       </div>
       <div class="skill-group reveal">
@@ -336,6 +369,8 @@
           <li>Customer communication</li>
           <li>Online selling &amp; store operations</li>
           <li>English — improving, every week</li>
+          <li>Public speaking, leadership, event management</li>
+          <li>Social media marketing &amp; content</li>
         </ul>
       </div>
     </div>
@@ -350,7 +385,7 @@
           <h2 id="record-heading">On <em>record.</em></h2>
         </div>
         <ul class="achievement-list">
-          <li class="reveal"><span><strong>Cambrian Merit Search</strong> — 7th in the country<small>National level · 98 out of 100</small></span><span class="mono">2026</span></li>
+          <li class="reveal"><span><strong>Cambrian Merit Search</strong> — 7th in the country<small>National level · 98 out of 100 · finished in 1,721 seconds</small></span><span class="mono">2026</span></li>
           <li class="reveal"><span><strong>SSC, Science</strong> — GPA 5.00<small>Board examination</small></span><span class="mono">2026</span></li>
           <li class="reveal"><span><strong>Science Fair</strong> — 3rd place<small>Upazila level, then district participation</small></span><span class="mono">2025</span></li>
           <li class="reveal"><span><strong>46th Science Fair Open Quiz</strong> — 3rd place<small>Open quiz competition</small></span><span class="mono">Quiz</span></li>
@@ -360,6 +395,16 @@
           <li class="reveal"><span><strong>Rubik's Cube</strong> — 2nd place<small>School competition</small></span><span class="mono">2022</span></li>
           <li class="reveal"><span><strong>Chess</strong> — 2nd, Shibpur Upazila; 8th, Narsingdi District<small>Upazila and district level</small></span><span class="mono">2022</span></li>
         </ul>
+        <div class="proof-strip reveal">
+          <figure>
+            <img src="proof-event.webp" alt="Ahnaf in a blue blazer at an outdoor event in Dhaka" loading="lazy">
+            <figcaption><span class="mono">Proof</span> Out at an event, Dhaka</figcaption>
+          </figure>
+          <figure>
+            <img src="proof-club.webp" alt="Ethics and Self Empowerment Club activities board designed for the club" loading="lazy">
+            <figcaption><span class="mono">Proof</span> Club activities board, my design work</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="goals">
