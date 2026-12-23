@@ -113,9 +113,9 @@ async function initScene() {
   /* Theme-aware matte palette, keyed by role so a theme flip recolours all. */
   const palettes = {
     dark: {
-      fog: 0x121212, archA: 0x47423c, archB: 0x5a5042, archC: 0x6b6257,
-      clay: 0x9a5233, green: 0x2e4238, bone: 0x8a8071, plum: 0x3a2b4d,
-      gold: 0xb98a3e, floor: 0x1a1917, dust: 0xd8cfbc
+      fog: 0x151714, archA: 0x282a25, archB: 0x71685a, archC: 0xa59a86,
+      clay: 0xa65f43, green: 0x2e4238, bone: 0xa59a86, plum: 0x3a2b4d,
+      gold: 0x71685a, floor: 0x1d1f1b, dust: 0xd8cfbc
     },
     light: {
       fog: 0xe9e3d7, archA: 0xcabfa8, archB: 0xb7a88d, archC: 0xd8cfbc,
@@ -124,11 +124,23 @@ async function initScene() {
     }
   };
   const themeName = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+  const grainCanvas = document.createElement('canvas');
+  grainCanvas.width = grainCanvas.height = 256;
+  const gctx = grainCanvas.getContext('2d');
+  gctx.fillStyle = '#808080'; gctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 9000; i++) {
+    const v = 96 + Math.random() * 64;
+    gctx.fillStyle = `rgb(${v},${v},${v})`;
+    gctx.fillRect(Math.random() * 256, Math.random() * 256, 1.4, 1.4);
+  }
+  const grain = new THREE.CanvasTexture(grainCanvas);
+  grain.wrapS = grain.wrapT = THREE.RepeatWrapping;
+  grain.repeat.set(3, 3);
   const mats = {};
   Object.keys(palettes.dark).forEach((role) => {
     if (role === 'fog' || role === 'dust') return;
     mats[role] = new THREE.MeshStandardMaterial({
-      color: palettes[themeName()][role], roughness: 1, metalness: 0
+      color: palettes[themeName()][role], roughness: 1, metalness: 0, bumpMap: grain, bumpScale: 0.6
     });
   });
   scene.fog = new THREE.Fog(palettes[themeName()].fog, 16, 46);
@@ -136,8 +148,8 @@ async function initScene() {
   /* Soft daylight: hemisphere wash + one directional sun. No speculars. */
   const hemi = new THREE.HemisphereLight(0xf5f1e8, 0x2a2723, isMobile ? 1.55 : 1.2);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff2df, 2.3);
-  sun.position.set(7, 11, 4);
+  const sun = new THREE.DirectionalLight(0xfff0dd, 2.05);
+  sun.position.set(-9, 13, 7);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
@@ -183,13 +195,23 @@ async function initScene() {
   /* Corridor: entrance + four rooms + final door, spaced along -Z. */
   const roomZ = { entrance: 7, study: -1, studio: -10, lab: -19, shop: -28, door: -38 };
   const archMats = [mats.archA, mats.clay, mats.archB, mats.green, mats.archC, mats.clay];
-  Object.values(roomZ).forEach((z, i) => {
-    addMesh(archGeo, archMats[i], 0, -3.4, z);
+  Object.values(roomZ).slice(1).forEach((z, i) => {
+    addMesh(archGeo, archMats[i + 1], 0, -3.4, z);
   });
 
-  /* Oversized foreground half-arches sweep past for parallax. */
-  addMesh(halfArchGeo, mats.archB, -9.2, -4.6, 11.5);
-  if (!isMobile) addMesh(halfArchGeo, mats.archA, 9.4, -4.6, -5.5);
+  /* Hero: one monumental matte arch sculpture on the right, quiet left
+     negative space behind the name. Secondary forms: terracotta monolith,
+     low sandstone slab, dark gallery back wall. */
+  const heroArchGeo = archGeometry(9.5, 13, 1.35, 1.15);
+  const heroArch = addMesh(heroArchGeo, mats.archB, isMobile ? 2.6 : 4.6, -4.4, 3.5);
+  heroArch.rotation.y = -0.16;
+  const monolith = addMesh(boxGeo, mats.clay, isMobile ? 5.4 : 8.6, -0.6, -1.5);
+  monolith.scale.set(1.15, 7.6, 1.15); monolith.rotation.y = 0.32;
+  const slab = addMesh(boxGeo, mats.archC, isMobile ? -5.2 : -8.4, -3.1, 0.5);
+  slab.scale.set(3.4, 1.5, 0.9); slab.rotation.y = 0.2;
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), mats.archA);
+  backWall.position.set(0, 6, -46); backWall.receiveShadow = true;
+  world.add(backWall);
 
   /* Stepped plinth running the length of the corridor + floor. */
   const plinth = [
@@ -279,7 +301,7 @@ async function initScene() {
 
   /* Camera journey: gentle S-curve down the corridor, lookAt ahead. */
   const camCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.6 * sway, 1.9, isMobile ? 14.5 : 18.5),
+    new THREE.Vector3(isMobile ? -0.6 : -2.4, 1.9, isMobile ? 15.5 : 19.5),
     new THREE.Vector3(-0.7 * sway, 1.6, 9),
     new THREE.Vector3(0.9 * sway, 1.5, 0),
     new THREE.Vector3(-0.9 * sway, 1.6, -9),
@@ -288,7 +310,7 @@ async function initScene() {
     new THREE.Vector3(0, 1.7, -29.5)
   ]);
   const lookCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(1.1 * sway, 0.6, -6),
+    new THREE.Vector3(isMobile ? 0.8 : 2.0, 0.7, -4),
     new THREE.Vector3(0.5 * sway, 0.4, -8),
     new THREE.Vector3(-0.6 * sway, 0.3, -13),
     new THREE.Vector3(0.7 * sway, 0.4, -22),
