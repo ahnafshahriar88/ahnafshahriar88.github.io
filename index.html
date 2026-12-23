@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahnaf Shahriar — Four Rooms, One Desk</title>
+<meta name="description" content="Ahnaf Shahriar — Humanities student at Notre Dame College, Dhaka. Designer, builder of AI-assisted tools, and founder of Goods 4U.">
+<meta property="og:title" content="Ahnaf Shahriar — Four Rooms, One Desk">
+<meta property="og:description" content="Study. Studio. Lab. Shop. A Humanities student in Dhaka building with design, AI and enterprise.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="ahnaf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Cpath d='M18 52V30a14 14 0 0 1 28 0v22h-9V30a5 5 0 0 0-10 0v22z' fill='%23B65C38'/%3E%3C/svg%3E">
+<script>
+  // Apply saved theme before first paint to avoid a flash.
+  try {
+    var saved = localStorage.getItem('ahnaf-theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Serif+Bengali:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="Ahnaf Shahriar — back to top">
+    <span class="wordmark-mark" aria-hidden="true"></span>
+    <span>Ahnaf Shahriar</span>
+  </a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+    <span class="theme-toggle-dot" aria-hidden="true"></span>
+    <span id="themeToggleLabel">Light</span>
+  </button>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-stage" aria-hidden="true">
+      <div class="hero-arch-fallback"></div>
+      <canvas id="scene"></canvas>
+    </div>
+
+    <p class="hero-kicker mono reveal">Dhaka, Bangladesh <span aria-hidden="true">·</span> <span lang="bn">ঢাকা</span> <span aria-hidden="true">·</span> Portfolio 2026</p>
+
+    <h1 class="hero-name" aria-label="Ahnaf Shahriar">
+      <span class="hero-line reveal">AHNAF</span>
+      <span class="hero-line hero-line--offset reveal">SHAHRIAR</span>
+    </h1>
+
+    <div class="hero-meta reveal">
+      <p class="hero-identity">Notre Dame College, Dhaka<br>HSC 2028 — Humanities, Group&nbsp;G</p>
+      <p class="hero-tagline"><em>Four rooms, one desk.</em><br>Study, design, AI and a small shop —<br>all built from the same chair in Motijheel.</p>
+    </div>
+
+    <nav class="room-index reveal" aria-label="The four rooms">
+      <a href="#rooms"><span class="mono">01</span> The Study</a>
+      <a href="#rooms"><span class="mono">02</span> The Studio</a>
+      <a href="#rooms"><span class="mono">03</span> The Lab</a>
+      <a href="#rooms"><span class="mono">04</span> The Shop</a>
+    </nav>
+
+    <p class="scroll-cue mono" aria-hidden="true">Scroll — the corridor opens ↓</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about" aria-labelledby="about-heading">
+    <div class="section-head reveal">
+      <p class="mono section-no">01 / About</p>
+      <h2 id="about-heading">A student who<br><em>builds things.</em></h2>
+    </div>
+
+    <div class="about-grid">
+      <figure class="about-photo reveal">
+        <picture>
+          <source srcset="ahnaf.webp" type="image/webp">
+          <img src="ahnaf.jpg" alt="Portrait of Ahnaf Shahriar in a terracotta polo shirt, arms crossed, against a red poster background" width="900" height="900" loading="lazy">
+        </picture>
+        <figcaption class="mono">Ahnaf Shahriar — Dhaka</figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <p class="lede reveal">I switched from Science to Humanities on purpose — to understand society, economics, governance and human behaviour, and to pair that social understanding with an analytical, technical way of working.</p>
+        <p class="reveal">At Notre Dame College, Dhaka I study Economics, Logic, Geography, Civics &amp; Good Governance, Bangla, English and ICT, with my eyes on the University of Dhaka (<span lang="bn">খ ইউনিট</span>). Outside class I design for college clubs, build small tools, run an online clothing store, and experiment with AI agents.</p>
+
+        <div class="ai-note reveal">
+          <p class="ai-note-figure" aria-hidden="true">~60%</p>
+          <p>By my own estimate, I have automated roughly <strong>60% of my everyday life and workflow with AI</strong>. Several AI agents help me across study, design, research and shop support — they handle the repetitive parts so my time goes to learning and deciding.</p>
+        </div>
+
+        <p class="reveal">And when the desk finally goes quiet, I play <strong>Minecraft</strong> — Survival mode, free time well spent.</p>
+
+        <dl class="fact-list reveal">
+          <div><dt class="mono">College</dt><dd>Notre Dame College, Dhaka</dd></div>
+          <div><dt class="mono">Programme</dt><dd>HSC 2028, Humanities, Group G</dd></div>
+          <div><dt class="mono">Before</dt><dd>SSC 2026, Science — GPA 5.00</dd></div>
+          <div><dt class="mono">Based in</dt><dd>Motijheel, Dhaka</dd></div>
+          <div><dt class="mono">Aiming for</dt><dd>University of Dhaka (<span lang="bn">খ ইউনিট</span>)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUR ROOMS ============ -->
+  <section class="section rooms" id="rooms" aria-labelledby="rooms-heading">
+    <div class="section-head reveal">
+      <p class="mono section-no">02 / The floor plan</p>
+      <h2 id="rooms-heading">Four rooms,<br><em>one desk.</em></h2>
+      <p class="section-intro reveal">Everything I do fits into four rooms. The plan below is the index — pick a door.</p>
+    </div>
+
+    <div class="floor-plan">
+      <article class="room reveal">
+        <p class="mono room-no">Room 01</p>
+        <h3>The Study</h3>
+        <p>Humanities at Notre Dame College, Dhaka — Economics, Logic, Geography, Civics, Bangla, English, ICT. HSC first, University of Dhaka next.</p>
+        <p class="room-tags mono">HSC 2028 · Group G · DU goal</p>
+      </article>
+      <article class="room reveal">
+        <p class="mono room-no">Room 02</p>
+        <h3>The Studio</h3>
+        <p>Posters, certificates, banners and wall magazines for college clubs and events — clean hierarchy, honest typography, print-ready files.</p>
+        <p class="room-tags mono">Canva · Editorial design · Print</p>
+      </article>
+      <article class="room reveal">
+        <p class="mono room-no">Room 03</p>
+        <h3>The Lab</h3>
+        <p>AI agents, automation and small tools. Roughly 60% of my daily workflow runs with AI help — study, design, research and shop support included.</p>
+        <p class="room-tags mono">AI agents · Automation · Local LLMs</p>
+      </article>
+      <article class="room reveal">
+        <p class="mono room-no">Room 04</p>
+        <h3>The Shop</h3>
+        <p>Goods 4U, my online clothing store — started in mid-2026 after SSC, website built in three days, growing into a brand people can trust.</p>
+        <p class="room-tags mono">Goods 4U · E-commerce · Customers</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="section work" id="work" aria-labelledby="work-heading">
+    <div class="section-head reveal">
+      <p class="mono section-no">03 / Selected work</p>
+      <h2 id="work-heading">Work, <em>indexed.</em></h2>
+    </div>
+
+    <div class="work-layout">
+      <div class="work-list" role="list">
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="Goods 4U" data-preview-note="Online clothing store — founder, storefront, customers, brand.">
+          <p class="mono work-no">W.01</p>
+          <div class="work-main">
+            <h3>Goods 4U</h3>
+            <p>The idea came before SSC: use the long break after the exam to learn and earn instead of wasting time. I built the website in three days and started the business in mid-2026. The goal now is simple — a trusted brand, one honest order at a time.</p>
+          </div>
+          <p class="mono work-meta">Founder<br>2026 — present</p>
+          <a class="work-link" href="https://goods4u.odoo.com" target="_blank" rel="noopener" aria-label="Visit Goods 4U website">Visit ↗</a>
+        </article>
+
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="Exam Preparation Tracker" data-preview-note="Free, customizable tracker for any student, subject or exam. Live on GitHub Pages.">
+          <p class="mono work-no">W.02</p>
+          <div class="work-main">
+            <h3>Exam Preparation Tracker</h3>
+            <p>A free, fully customizable tracker for any student, any subject and any exam — subjects, topics and stages are all editable, with streaks, XP and a focus timer. Built for my own HSC preparation, opened up for everyone.</p>
+          </div>
+          <p class="mono work-meta">Web app<br>Live</p>
+          <a class="work-link" href="https://ahnafshahriar888-spec.github.io/exam-preparation-tracker/" target="_blank" rel="noopener" aria-label="Open the live Exam Preparation Tracker">Open ↗</a>
+        </article>
+
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="AI agents &amp; automation" data-preview-note="Several agents across study, design, research and shop support — about 60% of the daily workflow.">
+          <p class="mono work-no">W.03</p>
+          <div class="work-main">
+            <h3>AI Agents &amp; Automation</h3>
+            <p>I run several AI agents for study, design, research and shop support, and experiment with local LLMs through Ollama. By my own estimate, about 60% of my everyday workflow is automated — the agents do the repetition, I do the thinking.</p>
+          </div>
+          <p class="mono work-meta">Ongoing<br>Daily use</p>
+          <a class="work-link" href="https://github.com/ahnafshahriar888-spec" target="_blank" rel="noopener" aria-label="See Ahnaf on GitHub">GitHub ↗</a>
+        </article>
+
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="College design archive" data-preview-note="Posters, certificates, banners, wall magazine — 5–7 certificate designs reaching roughly 1,500–2,000 students.">
+          <p class="mono work-no">W.04</p>
+          <div class="work-main">
+            <h3>College Design Archive</h3>
+            <p>Posters, certificates, banners and a wall magazine for Notre Dame College clubs and events, including design work for the 1st National Academic Career Summit 2026. Five to seven certificate designs have reached roughly 1,500–2,000 students.</p>
+          </div>
+          <p class="mono work-meta">Design<br>2026</p>
+          <span class="work-link work-link--static mono">Archive</span>
+        </article>
+
+        <article class="work-row reveal" role="listitem" tabindex="0"
+                 data-preview-title="LifeTrackAI" data-preview-note="Productivity and activity tracker — WPF dashboard with SQLite storage. Built.">
+          <p class="mono work-no">W.05</p>
+          <div class="work-main">
+            <h3>LifeTrackAI</h3>
+            <p>A productivity and activity tracker with a WPF dashboard and SQLite storage — built to see where my own time actually goes, and to keep routine honest.</p>
+          </div>
+          <p class="mono work-meta">Desktop app<br>Built</p>
+          <span class="work-link work-link--static mono">Built</span>
+        </article>
+      </div>
+
+      <aside class="work-preview" aria-hidden="true">
+        <div class="work-preview-inner">
+          <p class="mono work-preview-label">Index preview</p>
+          <p class="work-preview-title" id="previewTitle">Goods 4U</p>
+          <p class="work-preview-note" id="previewNote">Online clothing store — founder, storefront, customers, brand.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section experience" id="experience" aria-labelledby="experience-heading">
+    <div class="section-head reveal">
+      <p class="mono section-no">04 / Experience &amp; clubs</p>
+      <h2 id="experience-heading">Roles held,<br><em>work done.</em></h2>
+    </div>
+
+    <ol class="timeline">
+      <li class="reveal">
+        <p class="mono timeline-when">Nov 2026 — present</p>
+        <div>
+          <h3>TalentHut Campus Ambassador</h3>
+          <p>Representing TalentHut at Notre Dame College, Dhaka.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">2026</p>
+        <div>
+          <h3>Mock Test Hall Support Volunteer</h3>
+          <p>1st National Academic Career Summit 2026, Notre Dame College, Dhaka — supporting the mock test hall, alongside design work for the summit.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">2026 — present</p>
+        <div>
+          <h3>Member, Notre Dame Ethics and Self Empowerment Club</h3>
+          <p>Design work for club events and publications, including the Victory Day wall magazine.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">2026 — present</p>
+        <div>
+          <h3>Member, Notre Dame Career &amp; Skill Development Club</h3>
+          <p>Sessions and seminars on careers, skills and what comes after college.</p>
+        </div>
+      </li>
+      <li class="reveal">
+        <p class="mono timeline-when">Mid-2026 — present</p>
+        <div>
+          <h3>Founder, Goods 4U</h3>
+          <p>Online clothing store — storefront, product presentation, customer communication and delivery, run from Dhaka.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section skills" id="skills" aria-labelledby="skills-heading">
+    <div class="section-head reveal">
+      <p class="mono section-no">05 / Skills &amp; tools</p>
+      <h2 id="skills-heading">Tools on <em>the desk.</em></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h3 class="mono">Design</h3>
+        <ul>
+          <li>Canva &amp; graphic design</li>
+          <li>Posters, certificates, banners</li>
+          <li>Editorial layout &amp; typography</li>
+          <li>Print-ready preparation</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3 class="mono">Build</h3>
+        <ul>
+          <li>HTML, CSS, JavaScript</li>
+          <li>Website building &amp; management (Odoo)</li>
+          <li>GitHub &amp; GitHub Pages</li>
+          <li>Arduino &amp; electronics — RFID, sensors, servo</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3 class="mono">AI &amp; automation</h3>
+        <ul>
+          <li>AI agents for study, design, research, shop support</li>
+          <li>Workflow automation</li>
+          <li>Local LLMs — Ollama experimentation</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3 class="mono">People &amp; business</h3>
+        <ul>
+          <li>Customer communication</li>
+          <li>Online selling &amp; store operations</li>
+          <li>English — improving, every week</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS + GOALS ============ -->
+  <section class="section record" id="record" aria-labelledby="record-heading">
+    <div class="record-grid">
+      <div>
+        <div class="section-head reveal">
+          <p class="mono section-no">06 / Achievements</p>
+          <h2 id="record-heading">On <em>record.</em></h2>
+        </div>
+        <ul class="achievement-list">
+          <li class="reveal"><span>Cambrian Merit Search 2026 — 7th nationally</span><span class="mono">98/100</span></li>
+          <li class="reveal"><span>Merit Search 2024 — 1st, Science</span><span class="mono">2024</span></li>
+          <li class="reveal"><span>SSC 2026, Science — GPA 5.00</span><span class="mono">2026</span></li>
+          <li class="reveal"><span>Science Fair 2025 — 3rd, upazila level</span><span class="mono">2025</span></li>
+          <li class="reveal"><span>46th Science Fair Open Quiz — 3rd</span><span class="mono">Quiz</span></li>
+          <li class="reveal"><span>Inter-House Quiz Champion; Rubik's Cube 2nd; chess placements</span><span class="mono">2022</span></li>
+        </ul>
+      </div>
+
+      <div class="goals">
+        <div class="section-head reveal">
+          <p class="mono section-no">07 / Direction</p>
+          <h2>Where this<br><em>is going.</em></h2>
+        </div>
+        <p class="reveal">HSC 2028 with a strong result, then the University of Dhaka (<span lang="bn">খ ইউনিট</span>). A future that combines Humanities with technology and AI — practical skills, real projects, and work that is useful to people.</p>
+        <blockquote class="motto reveal">
+          <p>“Consistency matters more than temporary motivation.”</p>
+        </blockquote>
+        <p class="values mono reveal">Faith · Honesty · Hard Work · Discipline · Learning · Humanity</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact" aria-labelledby="contact-heading">
+    <p class="mono section-no reveal">08 / The door ahead</p>
+    <h2 class="contact-title reveal" id="contact-heading">Let's <em>talk.</em></h2>
+    <p class="contact-copy reveal">Design work, a project idea, Goods 4U, or just a good conversation about AI and study — my inbox is open.</p>
+    <p class="reveal">
+      <a class="mail-button" href="mailto:ahnafshahriar888@gmail.com">ahnafshahriar888@gmail.com <span aria-hidden="true">↗</span></a>
+    </p>
+
+    <nav class="social-index reveal" aria-label="Social and other links">
+      <a href="https://github.com/ahnafshahriar888-spec" target="_blank" rel="noopener"><span class="mono">01</span> GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/ahnaf-shahriar-884aa044b/" target="_blank" rel="noopener"><span class="mono">02</span> LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://www.facebook.com/profile.php?id=100087681282723" target="_blank" rel="noopener"><span class="mono">03</span> Facebook <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/ahnaf_5221/" target="_blank" rel="noopener"><span class="mono">04</span> Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://goods4u.odoo.com" target="_blank" rel="noopener"><span class="mono">05</span> Goods 4U <span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="mono">© 2026 Ahnaf Shahriar — Motijheel, Dhaka</p>
+  <p class="mono">Four rooms, one desk. <span lang="bn">ধন্যবাদ।</span></p>
+  <a class="mono" href="#top">Back to top ↑</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
