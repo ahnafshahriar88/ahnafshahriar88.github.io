@@ -661,3 +661,6 @@ body{background:var(--bg)}
   .status-dot{animation:none}
   .sample img,.work-row,.room,.life-photo img{transition:none}
 }
+.sample figcaption a{color:#C18A5B;text-decoration:none;border-bottom:1px solid rgba(193,138,91,.45)}
+.sample figcaption a:hover{border-bottom-color:#C18A5B}
+.sample > a{display:block;cursor:pointer}
