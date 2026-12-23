@@ -637,3 +637,27 @@ html[data-theme="light"] .site-header{background:#111311;box-shadow:none;border-
   .header-info{font-size:9px;margin-top:10px}
   .hero{padding-top:168px}
 }
+
+/* Calm original background + motion details */
+body{background:var(--bg)}
+.section{background:color-mix(in srgb, var(--bg) 94%, transparent)}
+.hero{background:transparent}
+.status-dot{animation:statusPulse 2.2s ease-in-out infinite}
+@keyframes statusPulse{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,.16)}50%{box-shadow:0 0 0 7px rgba(74,222,128,.05)}}
+.sample{overflow:hidden}
+.sample img{transition:transform .7s cubic-bezier(.22,1,.36,1), filter .7s ease}
+.sample:hover img{transform:scale(1.025)}
+.work-row{transition:padding-left .35s ease, background .35s ease}
+.work-row:hover{padding-left:14px}
+.room{transition:transform .4s ease, border-color .4s ease}
+.room:hover{transform:translateY(-4px)}
+.header-cta{transition:background .3s ease,border-color .3s ease,transform .3s ease}
+.header-cta:hover{transform:translateY(-1px)}
+.life-photo img,.contact-photo{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.life-photo:hover img{transform:scale(1.015)}
+.social-index a{transition:padding-left .3s ease,color .3s ease}
+.social-index a:hover{padding-left:10px}
+@media (prefers-reduced-motion: reduce){
+  .status-dot{animation:none}
+  .sample img,.work-row,.room,.life-photo img{transition:none}
+}

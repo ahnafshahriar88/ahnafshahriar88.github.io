@@ -308,15 +308,15 @@ async function initScene() {
       .to(journey, { pos: 0.16, fov: 50, duration: 0.85 })            // hero: approach entrance
       .to(journey, { pos: 0.34, fov: 46, duration: 1.05 })          // about: through Study
       .to(journey, { pos: 0.64, fov: 52, duration: 0.9 })          // rooms: Studio, Lab, Shop
-      .to(journey, { pos: 0.76, fade: 0.12, fov: 44, duration: 0.4 }) // work: fade for reading
+      .to(journey, { pos: 0.76, fade: 0.04, fov: 44, duration: 0.4 }) // work: fade for reading
       .to(journey, { pos: 0.9, duration: 4.5 })                    // experience → achievements drift
-      .to(journey, { pos: 1, fade: 0.92, fov: 42, duration: 1 });  // contact: final door
+      .to(journey, { pos: 1, fade: 0.35, fov: 42, duration: 1 });  // contact: final door
   } else if (!reducedMotion) {
     // No GSAP: plain scroll fraction still walks the corridor.
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       journey.pos = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      journey.fade = journey.pos > 0.42 && journey.pos < 0.88 ? 0.12 : 1;
+      journey.fade = journey.pos > 0.42 && journey.pos < 0.88 ? 0.04 : 0.6;
       journey.fov = 42 + Math.sin(journey.pos * Math.PI) * 8;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
