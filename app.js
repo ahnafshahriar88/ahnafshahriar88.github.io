@@ -442,6 +442,11 @@ async function initScene() {
     window.addEventListener('resize', render);
   } else if (window.gsap) {
     gsap.ticker.add(tick);
+    // Performance review: pause the 3D ticker while the tab is hidden.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) gsap.ticker.remove(tick);
+      else { dirty = true; gsap.ticker.add(tick); }
+    });
   } else {
     (function loop() { requestAnimationFrame(loop); tick(); })();
   }
