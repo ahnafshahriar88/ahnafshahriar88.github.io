@@ -1,8 +1,8 @@
 # Ahnaf Shahriar — Portfolio
 
-**Four Rooms, One Desk.** A premium matte editorial portfolio for Ahnaf Shahriar — Humanities student at Notre Dame College, Dhaka; designer; builder of AI-assisted tools; founder of Goods 4U.
+**Four Rooms, One Desk.** A premium matte editorial portfolio for Ahnaf Shahriar — a student at Notre Dame College, Dhaka. Design, web & AI are things he loves doing alongside his studies.
 
-The four rooms: **The Study** (HSC 2028 Humanities), **The Studio** (college design), **The Lab** (AI agents & automation), **The Shop** (Goods 4U).
+The four rooms: **The Study** (HSC 2028), **The Studio** (college design), **The Lab** (AI agents & automation), **The Shop** (Goods 4U).
 
 ## Design
 
