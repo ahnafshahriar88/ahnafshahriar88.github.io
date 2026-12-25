@@ -687,3 +687,8 @@ html[data-theme="light"] .site-nav a:hover{background:rgba(20,20,18,.07)}
 @media (max-width:640px){.reel-sample{max-width:100%}}
 
 @media (max-width:760px){.section{background:color-mix(in srgb,var(--bg) 62%,transparent)}}
+@media (max-width:760px){
+  .section{background:transparent}
+  .about-copy,.section-head,.timeline,.skills-grid,.achievement-list,.goals,.contact-copy{background:transparent!important;backdrop-filter:none!important}
+  .room,.ai-note,.work-preview-inner,.floor-plan{background:color-mix(in srgb,var(--surface) 38%,transparent)}
+}
