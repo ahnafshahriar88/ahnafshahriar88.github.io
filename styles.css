@@ -386,7 +386,7 @@ a.work-link:hover { background: var(--clay-solid); border-color: var(--clay-soli
   body { font-size: 16px; }
   .site-nav { display: none; }
   .hero { padding-top: 104px; }
-  .hero-stage { width: 100%; opacity: 0.55; }
+  .hero-stage { width: 100%; opacity: 0.85; }
   .hero-arch-fallback { right: 6%; top: 12%; }
   .hero-name { font-size: clamp(48px, 15vw, 92px); }
   .hero-line--offset { margin-left: 6vw; }
@@ -685,3 +685,5 @@ html[data-theme="light"] .site-nav a:hover{background:rgba(20,20,18,.07)}
 .reel-sample figcaption{text-align:center;margin-top:12px}
 @media (min-width:900px){.reel-sample{max-width:540px}}
 @media (max-width:640px){.reel-sample{max-width:100%}}
+
+@media (max-width:760px){.section{background:color-mix(in srgb,var(--bg) 62%,transparent)}}
