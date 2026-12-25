@@ -2,16 +2,16 @@
    Matte editorial system. No gradients, no glass, no glow. */
 
 :root {
-  --bg: #121212;
-  --surface: #1c1b19;
-  --surface-2: #23211e;
-  --text: #f5f1e8;
-  --muted: #9a948a;
+  --bg: #1e211c;
+  --surface: #2a2d27;
+  --surface-2: #343830;
+  --text: #fffaf0;
+  --muted: #c6c0b2;
   --clay: #c96f45;          /* lightened clay for AA text on charcoal */
   --clay-solid: #b65c38;
   --line: rgba(245, 241, 232, 0.14);
   --line-strong: rgba(245, 241, 232, 0.32);
-  --header-bg: rgba(18, 18, 18, 0.92);
+  --header-bg: rgba(30, 33, 28, 0.92);
   --serif: "Fraunces", "Noto Serif Bengali", Georgia, serif;
   --sans: "Archivo", "Noto Sans Bengali", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", "Noto Sans Bengali", monospace;

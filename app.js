@@ -113,9 +113,9 @@ async function initScene() {
   /* Theme-aware matte palette, keyed by role so a theme flip recolours all. */
   const palettes = {
     dark: {
-      fog: 0x151714, archA: 0x282a25, archB: 0x71685a, archC: 0xa59a86,
+      fog: 0x23261f, archA: 0x282a25, archB: 0x71685a, archC: 0xa59a86,
       clay: 0xa65f43, green: 0x2e4238, bone: 0xa59a86, plum: 0x3a2b4d,
-      gold: 0x71685a, floor: 0x1d1f1b, dust: 0xd8cfbc
+      gold: 0x71685a, floor: 0x2b2e28, dust: 0xd8cfbc
     },
     light: {
       fog: 0xe9e3d7, archA: 0xcabfa8, archB: 0xb7a88d, archC: 0xd8cfbc,
