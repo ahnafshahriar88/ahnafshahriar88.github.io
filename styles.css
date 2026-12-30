@@ -700,3 +700,11 @@ a:active,button:active{transform:scale(.97)}
 .header-cta,.mail-button,.work-link,.theme-toggle{transition:transform .15s ease,background .2s ease,color .2s ease}
 .work-row:active{background:color-mix(in srgb,var(--surface) 70%,transparent)}
 :focus-visible{outline:2px solid #C18A5B;outline-offset:3px}
+
+/* Room tabs active + icon theme toggle */
+.room-index a{position:relative}
+.room-index a.is-active{color:#fff}
+html[data-theme="light"] .room-index a.is-active{color:#171814}
+.room-index a.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#C18A5B}
+.theme-toggle{width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle-icon{display:block}

@@ -6,13 +6,11 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 /* ---------- Theme toggle ---------- */
 const root = document.documentElement;
 const toggle = document.getElementById('themeToggle');
-const toggleLabel = document.getElementById('themeToggleLabel');
 
 function syncToggle() {
   const light = root.dataset.theme === 'light';
   toggle.setAttribute('aria-pressed', String(light));
   toggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-  toggleLabel.textContent = light ? 'Dark' : 'Light';
 }
 syncToggle();
 
@@ -462,4 +460,17 @@ initScene();
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+})();
+
+/* Room index active state */
+(function(){
+  const links=[...document.querySelectorAll('.room-index a[data-room]')];
+  const cards=[...document.querySelectorAll('[data-room-card]')];
+  if(!links.length) return;
+  const setActive=name=>links.forEach(l=>{const on=l.dataset.room===name;l.classList.toggle('is-active',on);if(on)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');});
+  links.forEach(l=>l.addEventListener('click',()=>setActive(l.dataset.room)));
+  if('IntersectionObserver' in window && cards.length){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.dataset.roomCard);}),{rootMargin:'-40% 0px -50% 0px'});
+    cards.forEach(c=>io.observe(c));
+  }
 })();
