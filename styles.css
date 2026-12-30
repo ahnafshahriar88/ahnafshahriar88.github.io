@@ -524,7 +524,7 @@ html[data-theme="light"] .site-nav a:hover{background:rgba(255,255,255,.55)}
   top:14px; left:50%; right:auto; transform:translateX(-50%);
   width:min(1240px, calc(100% - 28px));
   padding:10px 12px 10px 16px;
-  border-radius:22px;
+  border-radius:16px;
   background:linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 42%, rgba(255,255,255,.09));
   backdrop-filter:blur(22px) saturate(1.7);
   -webkit-backdrop-filter:blur(22px) saturate(1.7);
@@ -556,7 +556,7 @@ html[data-theme="light"] .site-header{
 html[data-theme="light"] .site-nav{background:rgba(255,255,255,.35);border-color:rgba(0,0,0,.06)}
 @media (max-width:900px){.header-cta{display:none}}
 @media (max-width:760px){
-  .site-header{top:10px;width:calc(100% - 20px);border-radius:18px;padding:8px 10px 8px 12px}
+  .site-header{top:10px;width:calc(100% - 20px);border-radius:16px;padding:8px 10px 8px 12px}
   .wordmark-photo{width:38px;height:38px}
 }
 
@@ -576,7 +576,7 @@ html[data-theme="light"] .site-nav{background:rgba(255,255,255,.35);border-color
 html[data-theme="light"] .site-header{background:#111311;box-shadow:none;border-bottom:1px solid rgba(240,238,232,.12)}
 .site-header .wordmark{gap:14px}
 .site-header .wordmark-photo{
-  width:54px;height:54px;border-radius:12px;object-fit:cover;object-position:center 18%;
+  width:54px;height:54px;border-radius:16px;object-fit:cover;object-position:center 18%;
   border:1px solid rgba(193,138,91,.55);box-shadow:0 8px 22px rgba(0,0,0,.45);
 }
 .site-header .wordmark-text strong{
@@ -600,14 +600,14 @@ html[data-theme="light"] .site-header{background:#111311;box-shadow:none;border-
 .site-header .site-nav a:hover::after{right:0}
 .site-header .header-cta{
   margin-left:0;background:transparent;color:#F0EEE8;
-  border:1px solid rgba(193,138,91,.75);border-radius:12px;
+  border:1px solid rgba(193,138,91,.75);border-radius:16px;
   font-family:"Inter",var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;text-transform:none;
   padding:12px 20px;box-shadow:none;
 }
 .site-header .header-cta:hover{background:rgba(193,138,91,.14);transform:none;box-shadow:none}
 .site-header .theme-toggle{
   background:transparent;border:1px solid rgba(240,238,232,.18);color:#92938D;
-  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:12px;padding:11px 14px;
+  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-radius:16px;padding:11px 14px;
 }
 .header-info{
   flex-basis:100%;display:flex;justify-content:space-between;align-items:center;
@@ -681,7 +681,7 @@ html[data-theme="light"] .site-nav a:hover{background:rgba(20,20,18,.07)}
 .wordmark-photo{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 @media (prefers-reduced-motion: reduce){.wordmark-text strong{animation:none}}
 .reel-sample{max-width:420px;margin:44px auto 0}
-.reel-sample video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;background:#151714}
+.reel-sample video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;background:#151714}
 .reel-sample figcaption{text-align:center;margin-top:12px}
 @media (min-width:900px){.reel-sample{max-width:540px}}
 @media (max-width:640px){.reel-sample{max-width:100%}}
@@ -692,3 +692,11 @@ html[data-theme="light"] .site-nav a:hover{background:rgba(20,20,18,.07)}
   .about-copy,.section-head,.timeline,.skills-grid,.achievement-list,.goals,.contact-copy{background:transparent!important;backdrop-filter:none!important}
   .room,.ai-note,.work-preview-inner,.floor-plan{background:color-mix(in srgb,var(--surface) 38%,transparent)}
 }
+
+/* Design-system pass 2026-12-30: spacing scale, one radius, tap feedback */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--radius:16px}
+a,button{-webkit-tap-highlight-color:transparent}
+a:active,button:active{transform:scale(.97)}
+.header-cta,.mail-button,.work-link,.theme-toggle{transition:transform .15s ease,background .2s ease,color .2s ease}
+.work-row:active{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+:focus-visible{outline:2px solid #C18A5B;outline-offset:3px}
